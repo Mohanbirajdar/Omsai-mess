@@ -1,0 +1,1040 @@
+@import "tailwindcss";
+
+:root {
+  /* Zomato-Inspired Professional Palette */
+  --background: #FFFFFF;
+  --foreground: #1C1C1C;
+  --primary: #E23744;
+  --primary-foreground: #FFFFFF;
+  --secondary: #CB202D;
+  --secondary-foreground: #FFFFFF;
+  --accent: #FF5A5F;
+  --accent-foreground: #FFFFFF;
+  --muted: #F8F8F8;
+  --muted-foreground: #696969;
+  --card: #FFFFFF;
+  --card-foreground: #1C1C1C;
+  --border: #E8E8E8;
+  --input: #F5F5F5;
+  
+  /* Professional Food Delivery colors */
+  --zomato-red: #E23744;
+  --zomato-dark-red: #CB202D;
+  --zomato-light-red: #FF5A5F;
+  --dark-gray: #1C1C1C;
+  --medium-gray: #696969;
+  --light-gray: #F8F8F8;
+  --border-gray: #E8E8E8;
+  --success-green: #28A745;
+  --warning-orange: #FFA500;
+  --info-blue: #007BFF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1C1C1C;
+    --foreground: #FFFFFF;
+    --primary: #E23744;
+    --primary-foreground: #FFFFFF;
+    --secondary: #CB202D;
+    --secondary-foreground: #FFFFFF;
+    --accent: #FF5A5F;
+    --accent-foreground: #FFFFFF;
+    --muted: #2A2A2A;
+    --muted-foreground: #B0B0B0;
+    --card: #252525;
+    --card-foreground: #FFFFFF;
+    --border: #3A3A3A;
+    --input: #2A2A2A;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure form fields and interactive controls use high-contrast text */
+input, select, textarea, button {
+  color: #1C1C1C;
+  font-family: 'Poppins', sans-serif;
+}
+
+select option {
+  color: #1C1C1C;
+}
+
+/* Make placeholders readable */
+input::placeholder, textarea::placeholder {
+  color: #696969;
+  opacity: 1;
+}
+
+/* Professional Zomato-style Utilities */
+.btn-primary {
+  background-color: #E23744;
+  color: white;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #CB202D;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(226, 55, 68, 0.3);
+}
+
+.card-zomato {
+  background: white;
+  border: 1px solid #E8E8E8;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card-zomato:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+}
+
+.text-primary-red {
+  color: #E23744;
+}
+
+.text-dark {
+  color: #1C1C1C;
+}
+
+.text-medium-gray {
+  color: #696969;
+}
+
+.bg-light-gray {
+  background-color: #F8F8F8;
+}
+
+.border-red {
+  border-color: #E23744;
+}
+
+/* Professional Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #1C1C1C;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3s ease-in-out infinite;
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+.food-gradient {
+  background: linear-gradient(135deg, #F4B940 0%, #FFB84D 25%, #FFA500 50%, #FF9F43 75%, #D4A574 100%);
+}
+
+.mess-pattern {
+  background-image: 
+    radial-gradient(circle at 25px 25px, rgba(244, 185, 64, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 75px 75px, rgba(255, 159, 67, 0.1) 2px, transparent 2px);
+  background-size: 100px 100px;
+}
+
+.glass-effect {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s infinite;
+}
+
+/* Background image enhancements */
+.hero-bg {
+  background-image: url('/images/HomeFoodImg.jpeg'), linear-gradient(135deg, #F4B940 0%, #FFB84D 25%, #FFA500 50%, #FF9F43 75%, #D4A574 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+/* Ensure background image loads */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/images/HomeFoodImg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+/* Mobile responsiveness for background */
+@media (max-width: 768px) {
+  .hero-bg {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile browsers */
+  }
+  
+  .hero-bg::before {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center center;
+    opacity: 1;
+  }
+}
+
+/* Very small mobile devices */
+@media (max-width: 480px) {
+  .hero-bg {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100vw;
+    position: relative;
+  }
+  
+  .hero-bg::before {
+    background-size: cover;
+    background-position: center center;
+    opacity: 1;
+  }
+}
+
+/* iPhone and similar devices */
+@media only screen and (max-width: 414px) {
+  .hero-bg {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  
+  .hero-bg::before {
+    background-size: cover;
+    background-position: center center;
+    opacity: 1;
+  }
+}
+
+/* Tablet portrait */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-bg {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .hero-bg {
+    background-image: url('/images/HomeFoodImg.jpeg'), linear-gradient(135deg, #F4B940 0%, #FFB84D 25%, #FFA500 50%, #FF9F43 75%, #D4A574 100%);
+  }
+}
+
+/* Text shadow for better readability */
+.text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.text-shadow-lg {
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Premium card effects */
+.premium-card {
+  transition: all 0.3s ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Authentic food theme animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Skeleton Loading Animation (YouTube-style) */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 20%,
+    #f0f0f0 40%,
+    #f0f0f0 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+.skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    #fef3c7 0%,
+    #fed7aa 20%,
+    #fef3c7 40%,
+    #fef3c7 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* Indian food color palette */
+.saffron-gradient {
+  background: linear-gradient(135deg, #ff9933 0%, #ff6600 50%, #cc5500 100%);
+}
+
+.cream-gradient {
+  background: linear-gradient(135deg, #fffaf0 0%, #ffefd5 50%, #ffe4b5 100%);
+}
+
+/* Trust badges and highlights */
+.trust-badge {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+}
+
+/* Rating stars glow effect */
+.star-glow {
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.6));
+}
+
+/* 3D Floating Food Animations */
+@keyframes float-3d {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotateY(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: translateY(-30px) translateX(10px) rotateY(180deg) rotateX(10deg);
+  }
+  50% {
+    transform: translateY(-20px) translateX(-10px) rotateY(360deg) rotateX(-10deg);
+  }
+  75% {
+    transform: translateY(-35px) translateX(15px) rotateY(540deg) rotateX(15deg);
+  }
+}
+
+@keyframes float-slow-3d {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-40px) translateX(30px) rotate(120deg) scale(1.1);
+  }
+  66% {
+    transform: translateY(-25px) translateX(-20px) rotate(240deg) scale(0.95);
+  }
+}
+
+@keyframes float-reverse-3d {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(35px) translateX(-25px) rotate(-180deg) scale(1.15);
+  }
+}
+
+@keyframes spin-wobble {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(90deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.9);
+  }
+  75% {
+    transform: rotate(270deg) scale(1.05);
+  }
+}
+
+@keyframes bounce-rotate {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-25px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-30px) rotate(270deg);
+  }
+}
+
+@keyframes pulse-glow-3d {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(255, 152, 0, 0.6));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(255, 152, 0, 1));
+    transform: scale(1.1);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d 10s ease-in-out infinite;
+}
+
+.animate-float-slow-3d {
+  animation: float-slow-3d 12s ease-in-out infinite;
+}
+
+.animate-float-reverse-3d {
+  animation: float-reverse-3d 9s ease-in-out infinite;
+}
+
+.animate-spin-wobble {
+  animation: spin-wobble 8s ease-in-out infinite;
+}
+
+.animate-bounce-rotate {
+  animation: bounce-rotate 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow-3d {
+  animation: pulse-glow-3d 3s ease-in-out infinite;
+}
+
+/* Floating Elements Styling */
+.food-emoji-3d {
+  font-size: 4rem;
+  position: absolute;
+  opacity: 0.8;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.food-emoji-3d:hover {
+  transform: scale(1.3) rotate(15deg);
+  filter: drop-shadow(0 12px 24px rgba(255, 152, 0, 0.6));
+  opacity: 1;
+}
+
+/* Gradient Text Effects */
+/* Gradient Text */
+.gradient-text-orange {
+  background: linear-gradient(135deg, var(--saffron), var(--curry));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Light 3D Animations */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 3D Card Transform */
+.card-3d-transform {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  perspective: 1000px;
+}
+
+.card-3d-transform:hover {
+  transform: rotateY(5deg) rotateX(5deg) translateZ(20px);
+}
+
+/* Shine Effect Animation */
+@keyframes shine-sweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  animation: shine-sweep 3s infinite;
+}
+
+/* Floating Container */
+.floating-food-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Advanced 3D Perspective Effects */
+@keyframes rotate-3d-axis {
+  0% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25% {
+    transform: perspective(1000px) rotateX(20deg) rotateY(90deg) rotateZ(10deg);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-10deg) rotateY(180deg) rotateZ(-5deg);
+  }
+  75% {
+    transform: perspective(1000px) rotateX(15deg) rotateY(270deg) rotateZ(8deg);
+  }
+  100% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+@keyframes float-orbit {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(50px, -40px) rotate(90deg) scale(1.2);
+  }
+  50% {
+    transform: translate(0, -80px) rotate(180deg) scale(0.9);
+  }
+  75% {
+    transform: translate(-50px, -40px) rotate(270deg) scale(1.1);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-30px) scaleX(1.5);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-60px) scaleX(2);
+    opacity: 0;
+  }
+}
+
+@keyframes sizzle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  25% {
+    transform: scale(1.05) rotate(2deg);
+    filter: brightness(1.2);
+  }
+  50% {
+    transform: scale(0.95) rotate(-2deg);
+    filter: brightness(0.9);
+  }
+  75% {
+    transform: scale(1.03) rotate(1deg);
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes spice-burst {
+  0% {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 0.8;
+  }
+}
+
+.animate-rotate-3d-axis {
+  animation: rotate-3d-axis 15s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-float-orbit {
+  animation: float-orbit 10s ease-in-out infinite;
+}
+
+.animate-steam-rise {
+  animation: steam-rise 3s ease-out infinite;
+}
+
+.animate-sizzle {
+  animation: sizzle 2s ease-in-out infinite;
+}
+
+.animate-spice-burst {
+  animation: spice-burst 4s ease-in-out infinite;
+}
+
+/* Premium Food Theme Gradients */
+.gradient-food-warm {
+  background: linear-gradient(135deg, #F4B940 0%, #FFB84D 25%, #FFA500 50%, #FF9F43 75%, #D4A574 100%);
+}
+
+.gradient-food-spice {
+  background: linear-gradient(135deg, #F4B940 0%, #FFA500 25%, #FF9F43 50%, #FFB84D 75%, #D4A574 100%);
+}
+
+.gradient-food-fresh {
+  background: linear-gradient(135deg, #FFE4C4 0%, #FFD700 25%, #F4B940 50%, #FFA500 75%, #FF9F43 100%);
+}
+
+/* Enhanced Glass Morphism */
+.glass-morphism {
+  background: rgba(255, 248, 240, 0.25);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(244, 185, 64, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* 3D Card with Depth */
+.card-3d-depth {
+  transform-style: preserve-3d;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+}
+
+.card-3d-depth::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(244, 185, 64, 0.3), rgba(255, 159, 67, 0.1));
+  border-radius: inherit;
+  transform: translateZ(-20px);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.card-3d-depth:hover::before {
+  opacity: 1;
+}
+
+.card-3d-depth:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(30px);
+  box-shadow: 0 20px 60px rgba(244, 185, 64, 0.4);
+}
+
+/* Floating Animation with Shadows */
+.float-with-shadow {
+  animation: float-shadow 6s ease-in-out infinite;
+}
+
+@keyframes float-shadow {
+  0%, 100% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 10px 20px rgba(244, 185, 64, 0.3));
+  }
+  50% {
+    transform: translateY(-20px);
+    filter: drop-shadow(0 30px 40px rgba(244, 185, 64, 0.5));
+  }
+}
+
+/* Text Effects */
+.text-3d-pop {
+  text-shadow: 
+    0 1px 0 #FFB84D,
+    0 2px 0 #FFA500,
+    0 3px 0 #FF9F43,
+    0 4px 0 #D4A574,
+    0 5px 10px rgba(0, 0, 0, 0.3);
+  transform: translateZ(20px);
+}
+
+/* Spice Particle Effect */
+.spice-particles {
+  position: relative;
+  overflow: visible;
+}
+
+.spice-particles::after {
+  content: '✨';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 1.5rem;
+  animation: spice-burst 3s ease-in-out infinite;
+}
+
+/* Hot Steam Effect */
+.hot-steam {
+  position: relative;
+}
+
+.hot-steam::before {
+  content: '♨️';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  animation: steam-rise 3s ease-out infinite;
+}
+
+/* Premium Button Effects */
+.btn-food-premium {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-food-premium::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-food-premium:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-food-premium:hover {
+  transform: perspective(1000px) translateZ(20px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(244, 185, 64, 0.6);
+}
+
+/* Modern Card Styles */
+.modern-card {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(244, 185, 64, 0.1);
+}
+
+.modern-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: rgba(244, 185, 64, 0.3);
+}
+
+/* Responsive Typography */
+@media (max-width: 640px) {
+  h1 { font-size: 2rem; line-height: 1.2; }
+  h2 { font-size: 1.5rem; line-height: 1.3; }
+  h3 { font-size: 1.25rem; line-height: 1.4; }
+  .text-responsive { font-size: 0.875rem; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  h1 { font-size: 2.5rem; line-height: 1.2; }
+  h2 { font-size: 2rem; line-height: 1.3; }
+  h3 { font-size: 1.5rem; line-height: 1.4; }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading States */
+.loading-spinner {
+  border: 3px solid rgba(244, 185, 64, 0.1);
+  border-radius: 50%;
+  border-top-color: #F4B940;
+  animation: spinner 0.8s linear infinite;
+}
+
+@keyframes spinner {
+  to { transform: rotate(360deg); }
+}
+
+/* Focus States for Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #F4B940;
+  outline-offset: 2px;
+}
+
+/* Improved Form Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  transition: all 0.2s ease;
+  border: 2px solid #FFD89E;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #F4B940;
+  box-shadow: 0 0 0 3px rgba(244, 185, 64, 0.1);
+}
+
+/* Icon Animations */
+.icon-spin-3d {
+  display: inline-block;
+  animation: icon-spin-3d 3s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes icon-spin-3d {
+  0%, 100% {
+    transform: perspective(500px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(500px) rotateY(180deg);
+  }
+}
+
+/* Authentic Indian Food Colors */
+.bg-golden-yellow { background-color: var(--golden-yellow); }
+.bg-sunset-orange { background-color: var(--sunset-orange); }
+.bg-warm-amber { background-color: var(--warm-amber); }
+.bg-honey { background-color: var(--honey); }
+.bg-butter { background-color: var(--butter); }
+.bg-cream { background-color: var(--cream); }
+.bg-peach { background-color: var(--peach); }
+
+/* Top loading progress bar */
+.top-progress {
+  width: 40%;
+  background: linear-gradient(90deg, rgba(244,185,64,0.95), rgba(255,159,67,0.95), rgba(255,165,0,0.95));
+  box-shadow: 0 2px 6px rgba(244,185,64,0.3);
+  transform: translateX(-110%);
+  animation: top-progress-slide 1.2s linear infinite;
+}
+
+@keyframes top-progress-slide {
+  0% { transform: translateX(-110%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(110%); }
+}
+
+.text-golden-yellow { color: var(--golden-yellow); }
+.text-sunset-orange { color: var(--sunset-orange); }
+.text-warm-amber { color: var(--warm-amber); }
+.text-coffee { color: var(--coffee); }
+
+/* Border Glow Effect */
+.border-glow {
+  border: 2px solid var(--golden-yellow);
+  box-shadow: 
+    0 0 10px rgba(244, 185, 64, 0.5),
+    0 0 20px rgba(244, 185, 64, 0.3),
+    0 0 30px rgba(244, 185, 64, 0.1);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 10px rgba(244, 185, 64, 0.5),
+      0 0 20px rgba(244, 185, 64, 0.3),
+      0 0 30px rgba(244, 185, 64, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 20px rgba(244, 185, 64, 0.8),
+      0 0 30px rgba(244, 185, 64, 0.6),
+      0 0 40px rgba(244, 185, 64, 0.4);
+  }
+}
+
+/* Toast Notification Animation */
+@keyframes slide-down {
+  0% {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  10% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  90% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 4s ease-in-out forwards;
+}

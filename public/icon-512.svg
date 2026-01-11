@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#ea580c" rx="90"/>
+  <!-- Plate -->
+  <circle cx="256" cy="280" r="145" fill="white" opacity="0.95"/>
+  <circle cx="256" cy="280" r="130" fill="#ea580c" opacity="0.15"/>
+  <!-- Food items (thali style) -->
+  <circle cx="256" cy="265" r="40" fill="#fbbf24"/>
+  <circle cx="200" cy="300" r="25" fill="#fb923c"/>
+  <circle cx="312" cy="300" r="25" fill="#34d399"/>
+  <circle cx="256" cy="330" r="20" fill="#ef4444"/>
+  <circle cx="220" cy="250" r="18" fill="#a78bfa"/>
+  <circle cx="292" cy="250" r="18" fill="#fb7185"/>
+  <!-- Spoon -->
+  <ellipse cx="230" cy="135" rx="18" ry="25" fill="white" opacity="0.9"/>
+  <rect x="224" y="160" width="12" height="60" rx="3" fill="white" opacity="0.9"/>
+  <!-- Fork -->
+  <rect x="270" y="130" width="12" height="90" rx="3" fill="white" opacity="0.9"/>
+  <rect x="265" y="130" width="6" height="50" rx="2" fill="white" opacity="0.9"/>
+  <rect x="287" y="130" width="6" height="50" rx="2" fill="white" opacity="0.9"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "ओम साई भोजनालय",
+  "short_name": "Om Sai Mess",
+  "description": "Complete mess management platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
